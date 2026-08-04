@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caracas.IA - Academia de IA y Automatizaciones con n8n</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons & Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Google Fonts: Sora (Titles) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-primary: #09090b; /* Deep Dark Black */
+            --bg-secondary: #121214; /* Charcoal Dark */
+            --bg-card: #1c1c1f; /* Gray Card */
+            --accent-yellow: #facc15; /* Bright Tech Yellow */
+            --accent-yellow-hover: #eab308;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --border-color: #27272a;
+            --emerald-accent: #10b981;
+            --blue-accent: #3b82f6;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Premium Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-yellow);
+        }
+
+        /* Custom glow & visual effects */
+        .glow-yellow {
+            text-shadow: 0 0 15px rgba(250, 204, 21, 0.4);
+        }
+        
+        .border-glow {
+            border: 1px solid var(--border-color);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .border-glow:hover {
+            border-color: var(--accent-yellow);
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .btn-yellow {
+            background-color: var(--accent-yellow);
+            color: #000;
+            font-weight: 600;
+            border: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(250, 204, 21, 0.25);
+        }
+        .btn-yellow:hover {
+            background-color: var(--accent-yellow-hover);
+            transform: scale(1.03);
+            color: #000;
+        }
+
+        .btn-outline-custom {
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            background: transparent;
+            transition: all 0.2s ease;
+        }
+        .btn-outline-custom:hover {
+            border-color: var(--accent-yellow);
+            color: var(--accent-yellow);
+            background: rgba(250, 204, 21, 0.05);
+        }
+
+        /* Segmenter Card Highlights */
+        .segmenter-card {
+            cursor: pointer;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        .segmenter-card.active, .segmenter-card:hover {
+            border-color: var(--accent-yellow);
+            background: linear-gradient(185deg, var(--bg-card) 0%, rgba(250, 204, 21, 0.03) 100%);
+            box-shadow: 0 10px 30px rgba(250, 204, 21, 0.08);
+            transform: scale(1.02);
+        }
+
+        /* Timeline / Curriculum CSS */
+        .timeline-container {
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 9px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+        .timeline-node {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+        .timeline-node::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--bg-primary);
+            border: 4px solid var(--accent-yellow);
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+            transition: all 0.3s ease;
+        }
+        .timeline-node:hover::before {
+            background: var(--accent-yellow);
+        }
+
+        /* Floating Interactive Widgets */
+        .floating-social-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1050;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .social-bubble {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            color: white;
+        }
+        .social-bubble:hover {
+            transform: scale(1.1) rotate(5deg);
+            color: white;
+        }
+
+        .bubble-instagram {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%);
+        }
+
+        .bubble-whatsapp {
+            background-color: #25D366;
+            cursor: pointer;
+        }
+
+        /* WhatsApp Chat Window Overlay */
+        .wa-chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            border-radius: 16px;
+            background-color: #1c1c1f;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1060;
+            overflow: hidden;
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .wa-header {
+            background-color: #128C7E;
+            padding: 15px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .wa-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #eee;
+            background-image: url('https://placehold.co/100x100/121214/facc15?text=C.IA');
+            background-size: cover;
+        }
+
+        .wa-body {
+            padding: 15px;
+            background-color: #0b141a;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .wa-message {
+            background-color: #202c33;
+            color: #e9edef;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            max-width: 85%;
+        }
+
+        .wa-input-area {
+            padding: 10px;
+            background-color: #1f2c34;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .wa-input-area input {
+            background-color: #2a3942;
+            border: none;
+            color: white;
+            border-radius: 20px;
+            padding: 8px 15px;
+            flex-grow: 1;
+            font-size: 0.9rem;
+        }
+        .wa-input-area input:focus {
+            outline: none;
+        }
+
+        .wa-send-btn {
+            background: none;
+            border: none;
+            color: #00a884;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* CSS n8n Animated Canvas */
+        .n8n-canvas {
+            background: #0f0f12;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            height: 380px;
+        }
+        .n8n-dot-grid {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, #2d2d30 1px, transparent 1.5px);
+            background-size: 20px 20px;
+            opacity: 0.6;
+        }
+        .n8n-node {
+            background: #1e1e24;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .n8n-node i {
+            font-size: 1.1rem;
+            color: var(--accent-yellow);
+        }
+        .n8n-node.active {
+            border-color: var(--accent-yellow);
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.4);
+            transform: scale(1.05);
+        }
+        .n8n-connector {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, var(--border-color), var(--accent-yellow), var(--border-color));
+            background-size: 200% auto;
+            animation: flowGlow 3s linear infinite;
+            z-index: 1;
+        }
+        @keyframes flowGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .calculator-card {
+            background: linear-gradient(135deg, var(--bg-card) 0%, #151518 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+        }
+
+        /* SVG realistic graphic overlays */
+        .feature-img-box {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        .feature-img-box img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            filter: grayscale(15%) brightness(90%);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top border-bottom border-secondary">
+        <div class="container py-1">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <span class="bg-warning text-black rounded-3 px-2 py-1 fw-bold fs-5">n8n</span>
+                <span class="fw-bold tracking-tight text-white fs-5">Caracas<span class="text-warning">.IA</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto gap-3 mb-2 mb-lg-0 alignment-center">
+                    <li class="nav-item"><a class="nav-link text-white-50 hover-yellow" href="#segmentador">Rutas</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="#curriculum">Programa</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="#roi">Calculadora ROI</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="#anti-apagones">Anti-Apagones</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="#precios">Precios</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="#faq">FAQ</a></li>
+                </ul>
+                <div class="ms-lg-4">
+                    <a href="#precios" class="btn btn-yellow px-4 py-2">Comenzar Ahora</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero Section -->
+    <header class="hero-section py-5 my-md-4 position-relative">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <!-- Left Column text -->
+                <div class="col-lg-6">
+                    <span class="badge bg-warning text-black mb-3 fw-bold px-3 py-2 text-uppercase tracking-wider">
+                        Formación Práctica de Cero a Avanzado para el Mercado de Caracas
+                    </span>
+                    <h1 class="display-4 text-white fw-extrabold mb-4 lh-sm">
+                        Ahorra hasta un <span class="text-warning glow-yellow">70% de tiempo</span> automatizando tu negocio con Inteligencia Artificial y n8n.
+                    </h1>
+                    <p class="lead text-secondary mb-4 fs-5">
+                        Aprende a diseñar flujos de trabajo inteligentes, conectar tus herramientas cotidianas y desplegar agentes autónomos. <strong>Sin necesidad de saber programar.</strong> Desde los fundamentos de la IA hasta la infraestructura local de n8n.
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row gap-3 mb-4">
+                        <a href="#precios" class="btn btn-yellow btn-lg px-4 py-3 d-flex align-items-center justify-content-center gap-2">
+                            <i class="fa-solid fa-graduation-cap"></i> Ver Rutas de Aprendizaje
+                        </a>
+                        <a href="#b2b-form" class="btn btn-outline-custom btn-lg px-4 py-3 d-flex align-items-center justify-content-center gap-2">
+                            <i class="fa-solid fa-briefcase"></i> Capacitación para Empresas
+                        </a>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 text-warning fs-6">
+                        <span>💡</span>
+                        <p class="mb-0 text-secondary-emphasis fw-medium">No requieres conocimientos previos en programación. n8n es 100% visual.</p>
+                    </div>
+                </div>
+                
+                <!-- Right Column Interactive Showcase -->
+                <div class="col-lg-6">
+                    <div class="n8n-canvas position-relative">
+                        <div class="n8n-dot-grid"></div>
+                        
+                        <!-- Interactive node mockups -->
+                        <div class="n8n-node active" id="node-1" style="top: 15%; left: 10%;">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <span class="d-block fw-bold">Correo Entrada</span>
+                                <small class="text-muted text-xs">Consulta o Pedido</small>
+                            </div>
+                        </div>
+
+                        <div class="n8n-connector" style="top: 25%; left: 35%; width: 120px; transform: rotate(15deg);"></div>
+
+                        <div class="n8n-node" id="node-2" style="top: 25%; left: 50%;">
+                            <i class="fa-solid fa-brain text-info"></i>
+                            <div>
+                                <span class="d-block fw-bold">Agente AI</span>
+                                <small class="text-muted text-xs">Analizar & Categorizar</small>
+                            </div>
+                        </div>
+
+                        <div class="n8n-connector" style="top: 35%; left: 62%; width: 100px; transform: rotate(45deg);"></div>
+                        <div class="n8n-connector" style="top: 35%; left: 62%; width: 100px; transform: rotate(-30deg);"></div>
+
+                        <div class="n8n-node" id="node-3" style="top: 55%; left: 65%;">
+                            <i class="fa-solid fa-mobile-screen-button text-success"></i>
+                            <div>
+                                <span class="d-block fw-bold">Notificación Pago</span>
+                                <small class="text-muted text-xs">Pago Móvil Confirmación</small>
+                            </div>
+                        </div>
+
+                        <div class="n8n-node" id="node-4" style="top: 5%; left: 65%;">
+                            <i class="fa-solid fa-table text-warning"></i>
+                            <div>
+                                <span class="d-block fw-bold">Google Sheets</span>
+                                <small class="text-muted text-xs">Registro automático</small>
+                            </div>
+                        </div>
+
+                        <div class="n8n-connector" style="top: 65%; left: 35%; width: 120px; transform: rotate(-15deg);"></div>
+
+                        <div class="n8n-node" id="node-5" style="top: 65%; left: 10%;">
+                            <i class="fa-brands fa-whatsapp text-success"></i>
+                            <div>
+                                <span class="d-block fw-bold">WhatsApp API</span>
+                                <small class="text-muted text-xs">Respuesta en 1s</small>
+                            </div>
+                        </div>
+
+                        <div class="position-absolute bottom-3 right-3 bg-black bg-opacity-75 text-white px-3 py-2 rounded-pill fs-7 border border-secondary">
+                            <span class="spinner-grow spinner-grow-sm text-warning me-1" role="status"></span>
+                            Simulación en tiempo real (n8n Engine v3)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 2: Segmentador Interactivo -->
+    <section id="segmentador" class="py-5 bg-secondary position-relative">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <span class="text-warning fw-bold text-uppercase tracking-wider">Paso Inicial</span>
+                <h2 class="text-white mt-1">¿Por dónde empiezo tu camino formativo?</h2>
+                <p class="text-secondary mx-auto col-md-8">Resolvemos la brecha entre el usuario sin conocimientos técnicos y el DevOps experimentado. Elige el perfil que mejor te describa.</p>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                <!-- Option A -->
+                <div class="col-md-4">
+                    <div class="segmenter-card" id="card-beginner">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <span class="bg-warning text-black rounded-circle px-3 py-2 fw-bold">A</span>
+                            <span class="badge bg-dark border border-secondary text-white-50">Nivel 0</span>
+                        </div>
+                        <h4 class="text-white mb-3">El Principiante</h4>
+                        <p class="text-warning fw-medium mb-3">"Quiero empezar desde cero"</p>
+                        <ul class="list-unstyled text-secondary mb-4">
+                            <li class="mb-2"><i class="fa-solid fa-circle-check text-warning me-2"></i> No sé nada de código o IA.</li>
+                            <li class="mb-2"><i class="fa-solid fa-circle-check text-warning me-2"></i> Optimizar mis tareas diarias.</li>
+                            <li class="mb-2"><i class="fa-solid fa-circle-check text-warning me-2"></i> Dominar ChatGPT y Gemini.</li>
+                        </ul>
+                        <div class="pt-3 border-top border-secondary">
+                            <span class="text-muted d-block text-sm">Ruta Recomendada:</span>
+                            <span class="text-white fw-bold"><i class="fa-solid fa-arrow-trend-up text-warning me-1"></i> Iniciación en IA y Productividad</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Option B -->
+                <div class="col-md-4">
+                    <div class="segmenter-card" id="card-pyme">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <span class="bg-warning text-black rounded-circle px-3 py-2 fw-bold">B</span>
+                            <span class="badge bg-warning text-black fw-bold">Popular</span>
+                        </div>
+                        <h4 class="text-white mb-3">El Emprendedor / PYME</h4>
+                        <p class="text-warning fw-medium mb-3">"Quiero automatizar mi negocio"</p>
+                        <ul class="list-unstyled text-secondary mb-4">
+                            <li class="mb-2"><i class="fa-solid fa-circle-check text-warning me-2"></i> Ventas por WhatsApp & IG.</li>
+                            <li class="mb-2"><i class="fa-solid fa-circle-check text-warning me-2"></i> Conectar Hojas con sistemas.</li>
+                            <li class="mb-2"><i class="fa-solid fa-circle-check text-warning me-2"></i> n8n sin complicarse con servidores.</li>
+                        </ul>
+                        <div class="pt-3 border-top border-secondary">
+                            <span class="text-muted d-block text-sm">Ruta Recomendada:</span>
+                            <span class="text-white fw-bold"><i class="fa-solid fa-circle-nodes text-warning me-1"></i> n8n Comercial y Low-Code</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Option C -->
+                <div class="col-md-4">
+                    <div class="segmenter-card" id="card-devops">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <span class="bg-warning text-black rounded-circle px-3 py-2 fw-bold">C</span>
+                            <span class="badge bg-dark border border-secondary text-white-50">Avanzado</span>
+                        </div>
+                        <h4 class="text-white mb-3">El Perfil IT / DevOps</h4>
+                        <p class="text-warning fw-medium mb-3">"Quiero infraestructura avanzada"</p>
+                        <ul class="list-unstyled text-secondary mb-4">
+                            <li class="mb-2"><i class="fa-solid fa-circle-check text-warning me-2"></i> Configurar servidores propios.</li>
+                            <li class="mb-2"><i class="fa-solid fa-circle-check text-warning me-2"></i> Trabajo en sistemas o DevOps.</li>
+                            <li class="mb-2"><i class="fa-solid fa-circle-check text-warning me-2"></i> Flujos ETL, APIs e integraciones.</li>
+                        </ul>
+                        <div class="pt-3 border-top border-secondary">
+                            <span class="text-muted d-block text-sm">Ruta Recomendada:</span>
+                            <span class="text-white fw-bold"><i class="fa-solid fa-server text-warning me-1"></i> n8n Avanzado y Self-Hosting</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Ruta Curricular Visual -->
+    <section id="curriculum" class="py-5 position-relative">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <span class="text-warning fw-bold text-uppercase tracking-wider">Plan de Estudios</span>
+                <h2 class="text-white mt-1">La Ruta de Cero a Integrador de Agentes AI</h2>
+                <p class="text-secondary mx-auto col-md-8">Adiós a los aburridos PDFs. Esta es la hoja de ruta visual estructurada paso a paso para dominar la automatización.</p>
+            </div>
+
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="timeline-container">
+                        
+                        <!-- Fase 1 -->
+                        <div class="timeline-node">
+                            <span class="badge bg-warning text-black mb-1 fw-bold">Fase 1</span>
+                            <h4 class="text-white">El Despertar de la IA (Nivel Principiante)</h4>
+                            <p class="text-secondary">Aprende Prompt Engineering efectivo de verdad. No copies y pegues; comprende la arquitectura de los prompts con modelos líderes para optimizar tus tareas administrativas.</p>
+                            <span class="text-warning text-xs font-monospace"><i class="fa-solid fa-bolt me-1"></i> Enfoque: Productividad & LLMs</span>
+                        </div>
+
+                        <!-- Fase 2 -->
+                        <div class="timeline-node">
+                            <span class="badge bg-warning text-black mb-1 fw-bold">Fase 2</span>
+                            <h4 class="text-white">Conectividad Digital (No-Code)</h4>
+                            <p class="text-secondary">Conecta bases de datos simples (Google Sheets, Airtable) con tus sistemas habituales de mensajería y correo. Haz que la información fluya sin intervención humana.</p>
+                            <span class="text-warning text-xs font-monospace"><i class="fa-solid fa-link me-1"></i> Enfoque: Sincronización de Sistemas</span>
+                        </div>
+
+                        <!-- Fase 3 -->
+                        <div class="timeline-node">
+                            <span class="badge bg-warning text-black mb-1 fw-bold">Fase 3</span>
+                            <h4 class="text-white">El Poder de n8n (Lógica Comercial)</h4>
+                            <p class="text-secondary">Diseña flujos condicionales (If/Else), bucles (loops) para procesamiento masivo de datos, y consume APIs o Webhooks reales sin redactar líneas de código complejas.</p>
+                            <span class="text-warning text-xs font-monospace"><i class="fa-solid fa-circle-nodes me-1"></i> Enfoque: Lógica de Programación Visual</span>
+                        </div>
+
+                        <!-- Fase 4 -->
+                        <div class="timeline-node">
+                            <span class="badge bg-warning text-black mb-1 fw-bold">Fase 4</span>
+                            <h4 class="text-white">Agentes de IA en Producción</h4>
+                            <p class="text-secondary">Crea agentes inteligentes autónomos que respondan por WhatsApp y organicen reportes diarios integrando LLMs avanzados como GPT-4 y Claude dentro de n8n.</p>
+                            <span class="text-warning text-xs font-monospace"><i class="fa-solid fa-robot me-1"></i> Enfoque: Inteligencia Artificial Autónoma</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="feature-img-box">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=600&h=500" alt="Estudiantes en Laboratorio de Computación" onerror="this.src='https://placehold.co/600x500/18181b/ffffff?text=Entrenamiento+Práctico'">
+                        <div class="position-absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent p-4 d-flex align-items-end" style="background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.9) 100%);">
+                            <div>
+                                <h5 class="text-warning mb-1">Clases Dinámicas & Prácticas</h5>
+                                <p class="text-light-50 text-sm mb-0">Cada fase se acompaña de proyectos reales que resuelven dolores de operaciones locales.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Localización y Calculadora ROI -->
+    <section id="roi" class="py-5 bg-secondary">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <span class="text-warning fw-bold text-uppercase tracking-wider">Optimización Local</span>
+                <h2 class="text-white mt-1">Automatización Adaptada a la Economía Real de Caracas</h2>
+                <p class="text-secondary mx-auto col-md-8">No te enseñamos a integrar Stripe o Salesforce que son complejos de usar en Venezuela. Nos enfocamos en soluciones que funcionan aquí y ahora.</p>
+            </div>
+
+            <div class="row g-5 align-items-stretch">
+                <!-- Case studies local list -->
+                <div class="col-lg-6">
+                    <h3 class="text-white mb-4">"No enseñamos teorías lejanas, automatizamos la economía de Caracas"</h3>
+                    
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="fs-3 text-warning"><i class="fa-solid fa-money-bill-transfer"></i></div>
+                        <div>
+                            <h5 class="text-white">Integración con Pago Móvil</h5>
+                            <p class="text-secondary">Aprende a capturar notificaciones de pago (vía SMS, correos o alertas bancarias) y confirma transacciones en tiempo real de forma automática en tu sistema de gestión.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="fs-3 text-warning"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div>
+                            <h5 class="text-white">WhatsApp API Sin Bloqueos</h5>
+                            <p class="text-secondary">Usa la API oficial de WhatsApp en n8n para despachar catálogos e interactuar con clientes de forma masiva y 100% segura, reduciendo el riesgo de penalizaciones de Meta.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3">
+                        <div class="fs-3 text-warning"><i class="fa-solid fa-wallet"></i></div>
+                        <div>
+                            <h5 class="text-white">Binance P2P y Cobros Multimoneda</h5>
+                            <p class="text-secondary">Automatiza los flujos de cobros y conciliaciones en Bolívares y USD en efectivo para que tu personal administrativo ahorre decenas de horas a la semana.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROI Calculator Widget -->
+                <div class="col-lg-6">
+                    <div class="calculator-card p-4 p-md-5 h-100 d-flex flex-column justify-content-center">
+                        <h4 class="text-white mb-3 d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-calculator text-warning"></i> Calculadora de Pérdida y ROI
+                        </h4>
+                        <p class="text-secondary text-sm mb-4">Calcula cuántas horas y dinero pierde tu negocio al mes en tareas repetitivas.</p>
+                        
+                        <!-- Slider 1: Hours -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <label for="input-hours" class="text-white-50">Horas perdidas a la semana por empleado:</label>
+                                <span class="text-warning fw-bold"><span id="val-hours">10</span> horas</span>
+                            </div>
+                            <input type="range" class="form-range" id="input-hours" min="1" max="40" value="10">
+                        </div>
+
+                        <!-- Slider 2: Cost per hour -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <label for="input-cost" class="text-white-50">Costo estimado de la hora laboral ($):</label>
+                                <span class="text-warning fw-bold">$<span id="val-cost">8</span> USD</span>
+                            </div>
+                            <input type="range" class="form-range" id="input-cost" min="2" max="50" value="8">
+                        </div>
+
+                        <!-- Results Dashboard -->
+                        <div class="bg-black bg-opacity-50 p-4 rounded-3 border border-secondary mb-4">
+                            <div class="row text-center">
+                                <div class="col-6 border-end border-secondary">
+                                    <span class="text-muted text-xs text-uppercase d-block mb-1">Tiempo Perdido al Mes</span>
+                                    <h3 class="text-warning mb-0 font-monospace"><span id="result-hours">40</span> hrs</h3>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted text-xs text-uppercase d-block mb-1">Fuga Financiera Mensual</span>
+                                    <h3 class="text-danger mb-0 font-monospace">$<span id="result-cash">320</span></h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-yellow w-full py-3 fs-6" id="btn-calc-action">
+                            Aprende a automatizar este proceso exacto
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Plan Anti-Apagones -->
+    <section id="anti-apagones" class="py-5 bg-black position-relative">
+        <div class="container py-4">
+            <div class="calculator-card p-4 p-md-5 border border-warning border-opacity-50" style="background: radial-gradient(circle at top right, #1f1b0a 0%, #0c0c0e 100%);">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-8">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="fs-1 text-warning"><i class="fa-solid fa-bolt"></i></div>
+                            <div>
+                                <span class="badge bg-warning text-black fw-bold px-3 py-1 text-uppercase">Mitigación de Infraestructura</span>
+                                <h3 class="text-white mt-1 mb-0">🔋 Plan Anti-Apagones de Continuidad Garantizada</h3>
+                            </div>
+                        </div>
+                        <p class="text-secondary lead fs-6">
+                            "Sabemos que en Caracas el internet y la luz fallan de forma imprevista. Tu educación no tiene por qué detenerse."
+                        </p>
+                        
+                        <div class="row g-3 mt-2 text-start">
+                            <div class="col-md-6">
+                                <div class="d-flex gap-2">
+                                    <i class="fa-solid fa-video text-warning mt-1"></i>
+                                    <p class="text-secondary text-sm"><strong class="text-white">Clases Grabadas en HD:</strong> Alojadas de inmediato en una plataforma optimizada de bajo consumo de datos móviles.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex gap-2">
+                                    <i class="fa-solid fa-comments text-warning mt-1"></i>
+                                    <p class="text-secondary text-sm"><strong class="text-white">Soporte Asíncrono Personalizado:</strong> Canal exclusivo en Discord donde los instructores resuelven tus dudas y revisan tus flujos en diferido.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex gap-2">
+                                    <i class="fa-solid fa-server text-warning mt-1"></i>
+                                    <p class="text-secondary text-sm"><strong class="text-white">Kit de Despliegue de $5 al mes:</strong> Configura n8n en servidores en la nube que corren las 24 horas de forma autónoma aunque tu casa no tenga luz.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex gap-2">
+                                    <i class="fa-solid fa-hotel text-warning mt-1"></i>
+                                    <p class="text-secondary text-sm"><strong class="text-white">Espacio Físico de Contingencia:</strong> Sede aliada en <span class="text-warning fw-bold">Chacao / Centro Lido</span> equipada con planta eléctrica de emergencia y fibra óptica dedicada.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 text-center">
+                        <div class="bg-black bg-opacity-75 p-4 rounded-3 border border-secondary text-center d-flex flex-column align-items-center">
+                            <i class="fa-solid fa-shield-halved text-warning display-4 mb-3"></i>
+                            <h5 class="text-white">Tu Educación Está Segura</h5>
+                            <p class="text-secondary text-xs mb-0">Hemos diseñado la infraestructura educativa para que sigas aprendiendo sin interrupciones, pase lo que pase en la ciudad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Prueba Social Real -->
+    <section class="py-5 bg-secondary">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <span class="text-warning fw-bold text-uppercase tracking-wider">Testimonios de Alumnos</span>
+                <h2 class="text-white mt-1">Historias de Éxito Reales en Caracas</h2>
+                <p class="text-secondary mx-auto col-md-8">Sin relatos corporativos abstractos de otros países. Estudiantes locales compartiendo resultados con datos duros.</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <!-- Testimonio 1 -->
+                <div class="col-md-6">
+                    <div class="bg-card p-4 rounded-3 border border-secondary h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-warning"><i class="fa-solid fa-quote-left display-6"></i></span>
+                                <div class="text-warning text-xs font-monospace bg-black px-2 py-1 rounded">
+                                    <i class="fa-solid fa-chart-line me-1"></i> +25% Ventas
+                                </div>
+                            </div>
+                            <p class="text-secondary italic mb-4">
+                                "Monté un agente en n8n que atiende el 80% de las dudas de mi tienda online en Chacao a las 2 de la mañana. Automatizamos el despacho y subimos las ventas un 25% sin contratar más personal en atención."
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 pt-3 border-top border-secondary">
+                            <div class="bg-warning text-black rounded-circle fw-bold d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">AM</div>
+                            <div>
+                                <h6 class="text-white mb-0">Alejandro M.</h6>
+                                <small class="text-muted">E-commerce de Electrónica</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="col-md-6">
+                    <div class="bg-card p-4 rounded-3 border border-secondary h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-warning"><i class="fa-solid fa-quote-left display-6"></i></span>
+                                <div class="text-warning text-xs font-monospace bg-black px-2 py-1 rounded">
+                                    <i class="fa-solid fa-clock me-1"></i> -15 horas/semana
+                                </div>
+                            </div>
+                            <p class="text-secondary italic mb-4">
+                                "Estaba cansada de pasar datos manualmente de mis clientes de WhatsApp a Google Sheets. Gracias a la fase de n8n Comercial, ahora todo se registra solo y le ofrezco este servicio extra de automatización a mis clientes cobrando en dólares."
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 pt-3 border-top border-secondary">
+                            <div class="bg-warning text-black rounded-circle fw-bold d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">MV</div>
+                            <div>
+                                <h6 class="text-white mb-0">Mariana V.</h6>
+                                <small class="text-muted">Consultora de Marketing Digital</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Planes de Precios y Pagos -->
+    <section id="precios" class="py-5 bg-black">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <span class="text-warning fw-bold text-uppercase tracking-wider">Inversión Transparente</span>
+                <h2 class="text-white mt-1">Estructura de Precios y Planes de Aprendizaje</h2>
+                <p class="text-secondary mx-auto col-md-8">Sin tarifas ocultas ni contratos complejos. Elige el plan que se adapte al nivel de automatización que necesitas alcanzar.</p>
+            </div>
+
+            <div class="row g-4 align-items-stretch justify-content-center">
+                <!-- Plan 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="bg-card p-4 rounded-3 border border-secondary h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="text-warning text-xs text-uppercase font-monospace">Esencial</span>
+                            <h4 class="text-white mt-1 mb-2">Iniciación (IA)</h4>
+                            <p class="text-secondary text-sm mb-4">Ideal para profesionales y administrativos que quieren dejar de realizar tareas repetitivas.</p>
+                            <div class="mb-4">
+                                <span class="display-5 text-white fw-bold">$149</span>
+                                <span class="text-muted">/ Cohorte</span>
+                            </div>
+                            <ul class="list-unstyled text-secondary text-sm mb-4">
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Acceso a Bases de IA</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Prompt Engineering Avanzado</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Automatización de Oficina básica</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Grabaciones de clases en HD</li>
+                                <li class="mb-2 text-muted"><i class="fa-solid fa-xmark me-2 text-danger"></i> No incluye integraciones avanzadas de n8n</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-outline-custom w-100 py-2 enroll-btn" data-plan="Plan Iniciación">Inscribirse</button>
+                    </div>
+                </div>
+
+                <!-- Plan 2 (Recomendado) -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="bg-card p-4 rounded-3 border border-warning h-100 d-flex flex-column justify-content-between position-relative">
+                        <span class="position-absolute top-0 end-0 translate-middle-y bg-warning text-black fw-bold px-3 py-1 rounded-pill text-xs">Recomendado</span>
+                        <div>
+                            <span class="text-warning text-xs text-uppercase font-monospace">Popular</span>
+                            <h4 class="text-white mt-1 mb-2">n8n Profesional</h4>
+                            <p class="text-secondary text-sm mb-4">Para emprendedores y profesionales que quieren diseñar integraciones locales robustas.</p>
+                            <div class="mb-4">
+                                <span class="display-5 text-white fw-bold">$299</span>
+                                <span class="text-muted">/ Cohorte</span>
+                            </div>
+                            <ul class="list-unstyled text-secondary text-sm mb-4">
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Todo el plan Iniciación</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Automatizaciones avanzadas n8n</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Integración local Pago Móvil / WhatsApp</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Soporte Asíncrono en Discord</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Acceso Sede Física (Centro Lido)</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-yellow w-100 py-2 enroll-btn" data-plan="Plan n8n Profesional">Inscribirse</button>
+                    </div>
+                </div>
+
+                <!-- Plan 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="bg-card p-4 rounded-3 border border-secondary h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="text-warning text-xs text-uppercase font-monospace">Enterprise</span>
+                            <h4 class="text-white mt-1 mb-2">Corporativo (B2B)</h4>
+                            <p class="text-secondary text-sm mb-4">Diseñado para gerentes de tecnología, desarrolladores y equipos DevOps.</p>
+                            <div class="mb-4">
+                                <span class="display-5 text-white fw-bold">$599</span>
+                                <span class="text-muted">/ Empresa</span>
+                            </div>
+                            <ul class="list-unstyled text-secondary text-sm mb-4">
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Formación personalizada para equipos</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Docker & Despliegue de servidores</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Automatización de infraestructura local</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Métricas de ROI personalizadas</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Soporte dedicado 1-on-1</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-outline-custom w-100 py-2 enroll-btn" data-plan="Plan Corporativo B2B">Consultar Plan</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metodos de Pago en Venezuela -->
+            <div class="mt-5 text-center">
+                <div class="bg-secondary p-4 rounded-3 border border-secondary max-w-4xl mx-auto">
+                    <h5 class="text-white mb-3">Facilidades de Pago Adaptadas a Venezuela 🇻🇪</h5>
+                    <p class="text-secondary text-sm mb-4">Aceptamos múltiples opciones para tu comodidad financiera en Caracas:</p>
+                    <div class="row g-2 justify-content-center text-secondary text-xs">
+                        <div class="col-6 col-md-3 p-2 border border-secondary rounded m-1 bg-black">
+                            <span class="d-block fw-bold text-white"><i class="fa-solid fa-mobile-screen text-warning me-1"></i> Pago Móvil</span>
+                            <span>Tasa Oficial BCV</span>
+                        </div>
+                        <div class="col-6 col-md-3 p-2 border border-secondary rounded m-1 bg-black">
+                            <span class="d-block fw-bold text-white"><i class="fa-solid fa-wallet text-warning me-1"></i> Efectivo</span>
+                            <span>Sede Física en Caracas</span>
+                        </div>
+                        <div class="col-6 col-md-3 p-2 border border-secondary rounded m-1 bg-black">
+                            <span class="d-block fw-bold text-white"><i class="fa-solid fa-money-bill-transfer text-warning me-1"></i> Zelle</span>
+                            <span>Transferencias Directas</span>
+                        </div>
+                        <div class="col-6 col-md-3 p-2 border border-secondary rounded m-1 bg-black">
+                            <span class="d-block fw-bold text-white"><i class="fa-solid fa-coins text-warning me-1"></i> Binance Pay</span>
+                            <span>USDT sin comisiones</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8: FAQ y Garantía -->
+    <section id="faq" class="py-5 bg-secondary">
+        <div class="container py-4">
+            
+            <!-- Garantía -->
+            <div class="bg-card p-4 p-md-5 rounded-3 border border-warning border-opacity-50 mb-5 text-center position-relative overflow-hidden" style="background: radial-gradient(circle at center, #1c1a0c 0%, #121214 100%);">
+                <div class="d-flex flex-column align-items-center position-relative z-index-2">
+                    <div class="fs-1 text-warning mb-3"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3 class="text-white mb-3">🛡️ Garantía de Confianza de 7 Días (Cero Riesgo)</h3>
+                    <p class="text-secondary col-md-8 mx-auto">
+                        "Prueba el programa durante la primera semana entera. Si sientes que la lógica de automatización o los nodos de n8n son muy complejos para ti, o que el contenido no cumple tus expectativas de negocio, te devolvemos el 100% de tu dinero de forma inmediata. Sin preguntas incómodas."
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center mb-5">
+                <span class="text-warning fw-bold text-uppercase tracking-wider">Resolución de Dudas</span>
+                <h2 class="text-white mt-1">Preguntas Frecuentes</h2>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion accordion-dark" id="faqAccordion">
+                        
+                        <!-- FAQ 1 -->
+                        <div class="accordion-item bg-card border-secondary text-white mb-3 rounded overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-card text-white border-0 py-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    ¿Necesito saber programar para tomar el curso?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary-emphasis bg-black bg-opacity-25 border-top border-secondary">
+                                    No, no necesitas conocimientos de programación. n8n está construido sobre una interfaz gráfica en donde arrastras y conectas nodos (no-code/low-code). Te enseñamos toda la lógica desde cero absoluto.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div class="accordion-item bg-card border-secondary text-white mb-3 rounded overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-card text-white border-0 py-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    ¿Dónde está ubicada la sede física en Caracas?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary-emphasis bg-black bg-opacity-25 border-top border-secondary">
+                                    Nuestra sede física y espacio de contingencia está en Chacao, Centro Lido. Contamos con planta eléctrica propia, internet redundante de alta velocidad (fibra óptica) y aire acondicionado para garantizar tu clase presencial.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div class="accordion-item bg-card border-secondary text-white mb-3 rounded overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-card text-white border-0 py-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    ¿Qué pasa si se me va la luz durante una sesión en vivo?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary-emphasis bg-black bg-opacity-25 border-top border-secondary">
+                                    Todas nuestras clases en vivo se graban de manera automática y se alojan en servidores redundantes externos. Podrás descargar y revisar la sesión desde tu teléfono con datos móviles o una vez se restablezca el servicio. También tienes soporte asíncrono permanente en nuestro servidor de Discord.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div class="accordion-item bg-card border-secondary text-white mb-3 rounded overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-card text-white border-0 py-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                                    ¿Se entrega certificación al completar el entrenamiento?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary-emphasis bg-black bg-opacity-25 border-top border-secondary">
+                                    Sí, entregamos un certificado digital e impreso con firma digital autorizada que avala los conocimientos prácticos y las horas de capacitación completadas en la ruta correspondiente.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Formulario Corporativo B2B Section -->
+    <section id="b2b-form" class="py-5 bg-black">
+        <div class="container py-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-8">
+                    <div class="bg-card p-4 rounded-3 border border-secondary">
+                        <h4 class="text-white text-center mb-3">Capacitación para Empresas (B2B)</h4>
+                        <p class="text-secondary text-sm text-center mb-4">¿Quieres que formemos a tu equipo de tecnología u operaciones en n8n? Déjanos tus datos.</p>
+                        <form id="contactB2BForm">
+                            <div class="mb-3">
+                                <label for="b2bName" class="form-label text-white-50">Nombre de contacto</label>
+                                <input type="text" class="form-control bg-dark border-secondary text-white" id="b2bName" required placeholder="Ej: Carlos Pérez">
+                            </div>
+                            <div class="mb-3">
+                                <label for="b2bCompany" class="form-label text-white-50">Empresa / Organización</label>
+                                <input type="text" class="form-control bg-dark border-secondary text-white" id="b2bCompany" required placeholder="Ej: Inversiones Caracas C.A.">
+                            </div>
+                            <div class="mb-3">
+                                <label for="b2bPhone" class="form-label text-white-50">Teléfono (WhatsApp)</label>
+                                <input type="tel" class="form-control bg-dark border-secondary text-white" id="b2bPhone" required placeholder="Ej: +58 412 1234567">
+                            </div>
+                            <button type="submit" class="btn btn-yellow w-100 py-2">Solicitar Presupuesto Corporativo</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-4 border-top border-secondary text-center text-secondary text-sm">
+        <div class="container">
+            <p class="mb-2">© 2026 Caracas.IA - Formación Avanzada en Inteligencia Artificial y Automatizaciones.</p>
+            <p class="text-xs text-white-50">Enfoque local diseñado para resolver los retos de conectividad e infraestructura en Venezuela.</p>
+            <div class="d-flex justify-content-center gap-3 mt-3">
+                <a href="https://instagram.com/oacevedo01" target="_blank" class="text-white-50 hover-yellow text-decoration-none"><i class="fa-brands fa-instagram me-1"></i> @oacevedo01</a>
+                <span class="text-secondary">|</span>
+                <a href="https://wa.me/584147053450" class="text-white-50 hover-yellow text-decoration-none"><i class="fa-brands fa-whatsapp me-1"></i> +58 414 705 3450</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Social Badges Container -->
+    <div class="floating-social-container">
+        
+        <!-- Instagram sticky float -->
+        <a href="https://instagram.com/oacevedo01" target="_blank" class="social-bubble bubble-instagram" title="Síguenos en Instagram">
+            <i class="fa-brands fa-instagram fs-4"></i>
+        </a>
+
+        <!-- WhatsApp sticky float -->
+        <div class="social-bubble bubble-whatsapp" id="whatsapp-trigger" title="¿Tienes dudas? Chatea con un instructor">
+            <i class="fa-brands fa-whatsapp fs-3"></i>
+        </div>
+
+    </div>
+
+    <!-- WhatsApp Chat Popup -->
+    <div class="wa-chat-window" id="wa-chat-box">
+        <div class="wa-header">
+            <div class="wa-avatar"></div>
+            <div>
+                <h6 class="mb-0 text-white">Caracas.IA Soporte</h6>
+                <small class="text-white-50 text-xs">Instructor en línea 🇻🇪</small>
+            </div>
+            <button class="ms-auto bg-transparent border-0 text-white fs-5" id="close-wa-box">×</button>
+        </div>
+        <div class="wa-body" id="wa-chat-history">
+            <div class="wa-message">
+                Hola 👋. Estoy disponible para resolver tus dudas sobre el temario, horarios de las cohortes o facilidades de pago en Caracas.
+            </div>
+            <div class="wa-message">
+                ¿Qué ruta de aprendizaje te interesa?
+            </div>
+        </div>
+        <div class="wa-input-area">
+            <input type="text" id="wa-user-input" placeholder="Escribe tu mensaje...">
+            <button class="wa-send-btn" id="send-wa-message"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Interactive Segmenter Logic
+        const segCards = {
+            'card-beginner': 'Iniciación en IA y Productividad',
+            'card-pyme': 'n8n Comercial y Low-Code',
+            'card-devops': 'n8n Avanzado y Self-Hosting'
+        };
+
+        let selectedRoute = 'General';
+
+        Object.keys(segCards).forEach(id => {
+            const card = document.getElementById(id);
+            if (card) {
+                card.addEventListener('click', () => {
+                    // Reset active states
+                    Object.keys(segCards).forEach(cid => {
+                        document.getElementById(cid).classList.remove('active');
+                    });
+                    
+                    // Set active
+                    card.classList.add('active');
+                    selectedRoute = segCards[id];
+                    
+                    // Update user input placeholder in whatsapp chat if open
+                    const waInput = document.getElementById('wa-user-input');
+                    if (waInput) {
+                        waInput.value = `Hola, estoy en la landing page y me interesa la ruta [${selectedRoute}]. ¿Cuáles son las fechas de la próxima cohorte?`;
+                    }
+                });
+            }
+        });
+
+        // ROI Calculator Math
+        const sliderHours = document.getElementById('input-hours');
+        const sliderCost = document.getElementById('input-cost');
+        
+        const outputHoursVal = document.getElementById('val-hours');
+        const outputCostVal = document.getElementById('val-cost');
+        
+        const resultHours = document.getElementById('result-hours');
+        const resultCash = document.getElementById('result-cash');
+
+        function calculateROI() {
+            const hoursPerWeek = parseFloat(sliderHours.value);
+            const hourlyRate = parseFloat(sliderCost.value);
+            
+            // Outputs on screen
+            outputHoursVal.innerText = hoursPerWeek;
+            outputCostVal.innerText = hourlyRate;
+
+            // Mathematical Logic: Hours per month (4.33 weeks in a month average)
+            const hoursPerMonth = Math.round(hoursPerWeek * 4.33);
+            const cashLostPerMonth = Math.round(hoursPerMonth * hourlyRate);
+
+            resultHours.innerText = hoursPerMonth;
+            resultCash.innerText = cashLostPerMonth;
+        }
+
+        if (sliderHours && sliderCost) {
+            sliderHours.addEventListener('input', calculateROI);
+            sliderCost.addEventListener('input', calculateROI);
+            calculateROI(); // Initial run
+        }
+
+        // WhatsApp Floating Chat Window Control
+        const waTrigger = document.getElementById('whatsapp-trigger');
+        const waBox = document.getElementById('wa-chat-box');
+        const waClose = document.getElementById('close-wa-box');
+        const waSendBtn = document.getElementById('send-wa-message');
+        const waInput = document.getElementById('wa-user-input');
+
+        if (waTrigger) {
+            waTrigger.addEventListener('click', () => {
+                if (waBox.style.display === 'block') {
+                    waBox.style.display = 'none';
+                } else {
+                    waBox.style.display = 'block';
+                    // Populate default path query if not typed
+                    if (!waInput.value) {
+                        waInput.value = `Hola, estoy en la landing page y me interesa la ruta [${selectedRoute}]. ¿Cuáles son las fechas de la próxima cohorte?`;
+                    }
+                }
+            });
+        }
+
+        if (waClose) {
+            waClose.addEventListener('click', () => {
+                waBox.style.display = 'none';
+            });
+        }
+
+        function triggerWhatsAppOutbound(customText = '') {
+            const phoneNumber = '584147053450';
+            const baseText = customText || waInput.value || `Hola, me interesa la ruta [${selectedRoute}]. ¿Cuáles son las fechas de la próxima cohorte?`;
+            const encodedText = encodeURIComponent(baseText);
+            
+            // Open direct WhatsApp chat
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedText}`, '_blank');
+        }
+
+        if (waSendBtn) {
+            waSendBtn.addEventListener('click', () => {
+                triggerWhatsAppOutbound();
+            });
+        }
+
+        if (waInput) {
+            waInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    triggerWhatsAppOutbound();
+                }
+            });
+        }
+
+        // Connect Inscribirse / Enroll buttons to direct WhatsApp flow
+        const enrollBtns = document.querySelectorAll('.enroll-btn');
+        enrollBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const planName = btn.getAttribute('data-plan') || 'n8n Profesional';
+                const directText = `Hola, vengo de la Landing Page de Caracas.IA y quiero inscribirme en el [${planName}]. ¿Cuáles son las coordenadas de pago y los pasos a seguir?`;
+                triggerWhatsAppOutbound(directText);
+            });
+        });
+
+        // ROI Calculator CTA Action
+        const btnCalcAction = document.getElementById('btn-calc-action');
+        if (btnCalcAction) {
+            btnCalcAction.addEventListener('click', () => {
+                const hours = sliderHours.value;
+                const cost = sliderCost.value;
+                const hoursPerMonth = Math.round(hours * 4.33);
+                const cashLost = Math.round(hoursPerMonth * cost);
+                const directText = `Hola, calculé mi pérdida de ROI en la landing. Pierdo aproximadamente ${hoursPerMonth} horas al mes y $${cashLost} USD en tareas repetitivas. Quiero aprender a automatizar esto.`;
+                triggerWhatsAppOutbound(directText);
+            });
+        }
+
+        // B2B Lead Submit Logic (mocking submission to WhatsApp to bypass lack of backend)
+        const contactB2BForm = document.getElementById('contactB2BForm');
+        if (contactB2BForm) {
+            contactB2BForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('b2bName').value;
+                const company = document.getElementById('b2bCompany').value;
+                const phone = document.getElementById('b2bPhone').value;
+                
+                const directText = `Hola Caracas.IA, soy ${name} de la empresa ${company}. Solicitamos información sobre una capacitación corporativa personalizada en n8n y automatización. Mi contacto es ${phone}.`;
+                triggerWhatsAppOutbound(directText);
+            });
+        }
+
+        // CSS n8n Animated Canvas Nodes Auto-highlight
+        let activeNodeIndex = 1;
+        setInterval(() => {
+            // Remove active from previous
+            document.getElementById(`node-${activeNodeIndex}`).classList.remove('active');
+            
+            // Advance
+            activeNodeIndex++;
+            if (activeNodeIndex > 5) activeNodeIndex = 1;
+            
+            // Add active
+            document.getElementById(`node-${activeNodeIndex}`).classList.add('active');
+        }, 3000);
+    </script>
+</body>
+</html>
